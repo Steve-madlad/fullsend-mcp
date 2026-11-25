@@ -3,7 +3,8 @@
   "module": "index.ts",
   "scripts": {
     "dev:cli": "bun packages/cli/src/index.ts",
-    "dev:mcp": "bun packages/local-mcp/src/index.ts"
+    "dev:mcp-local": "bun packages/local-mcp/src/index.ts",
+    "dev:mcp-remote": "bun apps/remote-mcp/src/index.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",
@@ -12,6 +13,6 @@
   "private": "true",
   "type": "module",
   "workspaces": [
-    "packages/*"
+    "apps/*", "packages/*"
   ]
 }
