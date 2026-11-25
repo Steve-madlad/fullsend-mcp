@@ -1,4 +1,5 @@
 import { Command } from "commander";
+import { sendTelegramMessage } from "fullsend-core";
 
 type TelegramResponse = {
   ok: boolean;
@@ -33,29 +34,10 @@ program
       process.exit(1);
     }
 
-    const response = await fetch(
-      `https://api.telegram.org/bot${token}/sendMessage`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: message,
-        }),
-      },
-    );
+    const response = await sendTelegramMessage({botToken: token, chatId, message})
 
-    const data = await response.json() as TelegramResponse
-
-    if (!response.ok || !data.ok) {
-      const detail = data.description ?? response.statusText;
-      console.error(`Telegram API request failed: ${detail}`)
-      process.exit(1)
-    }
-    console.log("data", data);
-    console.log("Message sent to", chatId);
+    console.log("data", response);
+    console.log("Message sent to", response.chatId);
   });
 
 await program.parseAsync(process.argv);

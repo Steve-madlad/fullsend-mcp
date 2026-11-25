@@ -5,7 +5,8 @@
   "private": "true",
   "type": "module",
   "dependencies": {
-    "commander": "^15.1.0"
+    "commander": "^15.1.0",
+    "fullsend-core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^26.6.6"

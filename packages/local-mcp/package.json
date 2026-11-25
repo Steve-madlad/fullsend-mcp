@@ -1,0 +1,16 @@
+{
+  "name": "fullsend-mcp",
+  "version": "0.1",
+  "private": "true",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "fullsend-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.10"
+  }
+}

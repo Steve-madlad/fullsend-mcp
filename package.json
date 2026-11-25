@@ -2,7 +2,8 @@
   "name": "fullsend",
   "module": "index.ts",
   "scripts": {
-    "dev": "bun packages/cli/src/index.ts"
+    "dev:cli": "bun packages/cli/src/index.ts",
+    "dev:mcp": "bun packages/local-mcp/src/index.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",
