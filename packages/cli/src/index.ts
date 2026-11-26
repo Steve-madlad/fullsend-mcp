@@ -1,43 +1,69 @@
 import { Command } from "commander";
 import { sendTelegramMessage } from "fullsend-core";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { dirname, join } from "node:path";
+import { z } from "zod";
 
-type TelegramResponse = {
-  ok: boolean;
-  result?: {
-    message_id?: number;
-  };
-  description?: string;
-};
 const program = new Command();
+const configPath = join(homedir(), ".config", "fullsend", "config.json");
+const cliConfigSchema = z.object({
+  telegramBotToken: z.string().min(1).optional(),
+});
+
+function writeTelegramBotToken(token: string) {
+  mkdirSync(dirname(configPath), { recursive: true });
+  writeFileSync(
+    configPath,
+    `${JSON.stringify({ telegramBotToken: token }, null, 2)}\n`,
+    {
+      mode: 0o600,
+    },
+  );
+}
+
+function getTelegramBotToken() {
+  if (!existsSync(configPath))
+    throw new Error("Telegram bot token is required. Run `fullsend init`.");
+
+  const config = cliConfigSchema.parse(
+    JSON.parse(readFileSync(configPath, "utf8")),
+  );
+  const token = config.telegramBotToken;
+
+  if (!token)
+    throw new Error("Telegram bot token is required. Run `fullsend init`.");
+
+  return token;
+}
+
+program.name("fullsend").description("Fullsend CLI");
+
 program
-  .name("fullsend")
-  .description("Fullsend CLI")
+  .command("init")
+  .description("Configure Fullsend CLI settings")
+  .requiredOption("--telegram-bot-token <botToken>", "Telegram bot token")
+  .action(async (options: { telegramBotToken: string }) => {
+    writeTelegramBotToken(options.telegramBotToken);
+    console.log(`Saved Fullsend CLI config to ${configPath}`);
+  });
+
+program
   .command("telegram")
   .description("Send a Telegram message")
   .argument("<chatId>", "Telegram chat ID:")
   .argument("<message>", "Message to send")
   .action(async (chatId: string, message: string) => {
-    const token = process.env.TELEGRAM_BOT_TOKEN;
-    
-    if (!token) {
-      console.error("Missing Telegram token");
-      process.exit(1);
-    }
+    const response = await sendTelegramMessage({
+      botToken: getTelegramBotToken(),
+      chatId,
+      message,
+    });
 
-    if (!chatId) {
-      console.error("Missing chatId");
-      process.exit(1);
-    }
-
-    if (!message) {
-      console.error("Missing message");
-      process.exit(1);
-    }
-
-    const response = await sendTelegramMessage({botToken: token, chatId, message})
-
-    console.log("data", response);
-    console.log("Message sent to", response.chatId);
+    console.log(JSON.stringify(response));
   });
 
-await program.parseAsync(process.argv);
+await program.parseAsync(process.argv).catch(err => {
+  console.error(err instanceof Error ? err.message : String(err));
+  process.exitCode = 1;
+})

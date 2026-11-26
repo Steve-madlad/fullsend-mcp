@@ -4,15 +4,24 @@
   "scripts": {
     "dev:cli": "bun packages/cli/src/index.ts",
     "dev:mcp-local": "bun packages/local-mcp/src/index.ts",
-    "dev:mcp-remote": "bun apps/remote-mcp/src/index.ts"
+    "dev:mcp-remote": "bun apps/remote-mcp/src/index.ts",
+    "format": "oxfmt . --write",
+    "format:check": "oxfmt . --check",
+    "lint": "oxlint . --deny-warnings",
+    "lint:fix": "oxlint . --fix"
   },
   "devDependencies": {
     "@types/bun": "latest",
+    "@types/node": "^26.6.11",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "tsdown": "^0.23.7",
     "typescript": "^7.0.2"
   },
   "private": "true",
   "type": "module",
   "workspaces": [
-    "apps/*", "packages/*"
+    "apps/*",
+    "packages/*"
   ]
 }

@@ -100,7 +100,7 @@ app.post("/:botToken/mcp", async (c) => {
     if (!requestState.isAuthenticated) {
       return unauthorizedMcpResponse(c, botToken);
     }
-  } catch (error) {
+  } catch {
     return unauthorizedMcpResponse(c, botToken);
   }
   const server = createServer(botToken);
