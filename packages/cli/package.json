@@ -1,15 +1,15 @@
 {
-  "name": "fullsend",
+  "name": "@madlabs/fullsend",
   "version": "0.1",
-  "module": "index.ts",
   "private": "true",
   "type": "module",
-  "dependencies": {
-    "commander": "^15.1.0",
-    "fullsend-core": "workspace:*",
-    "zod": "^4.6.7"
+  "module": "index.ts",
+  "scripts": {
+    "build": "tsdown"
   },
-  "devDependencies": {
-    "@types/node": "^26.6.6"
+  "dependencies": {
+    "@madlabs/fullsend-core": "workspace:*",
+    "commander": "^15.1.0",
+    "zod": "^4.6.7"
   }
 }

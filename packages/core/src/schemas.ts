@@ -10,10 +10,9 @@ export const telegramSendMessageInputSchema = z.object({
   message: z.string().min(1, "Message is required"),
 });
 
-export const telegramSendMessageOptionSchema =
-  telegramSendMessageInputSchema.extend({
-    botToken: z.string().min(1, "Bot Token is required"),
-  });
+export const telegramSendMessageOptionSchema = telegramSendMessageInputSchema.extend({
+  botToken: z.string().min(1, "Bot Token is required"),
+});
 
 export const telegramSendMessageResponseSchema = z.object({
   ok: z.boolean(),
@@ -31,12 +30,6 @@ export const telegramSendMessageOutputSchema = z.object({
   messageId: z.number(),
 });
 
-export type TelegramMessageInput = z.infer<
-  typeof telegramSendMessageInputSchema
->;
-export type TelegramMessageOutput = z.infer<
-  typeof telegramSendMessageOutputSchema
->;
-export type TelegramMessageOptions = z.infer<
-  typeof telegramSendMessageOptionSchema
->;
+export type TelegramMessageInput = z.infer<typeof telegramSendMessageInputSchema>;
+export type TelegramMessageOutput = z.infer<typeof telegramSendMessageOutputSchema>;
+export type TelegramMessageOptions = z.infer<typeof telegramSendMessageOptionSchema>;

@@ -1,16 +1,16 @@
 {
-  "name": "fullsend-local-mcp",
+  "name": "@madlabs/fullsend-local-mcp",
   "version": "0.1",
   "private": "true",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
-  "dependencies": {
-    "@modelcontextprotocol/server": "^2.4.0",
-    "fullsend-core": "workspace:*"
+  "scripts": {
+    "build": "tsdown"
   },
-  "devDependencies": {
-    "@types/node": "^26.6.10"
+  "dependencies": {
+    "@madlabs/fullsend-core": "workspace:*",
+    "@modelcontextprotocol/server": "^2.4.0"
   }
 }

@@ -1,9 +1,6 @@
+import { sendTelegramMessage, telegramSendMessageInputSchema } from "@madlabs/fullsend-core";
 import { McpServer } from "@modelcontextprotocol/server";
-import {StdioServerTransport } from "@modelcontextprotocol/server/stdio";
-import {
-  sendTelegramMessage,
-  telegramSendMessageInputSchema,
-} from "fullsend-core";
+import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 
 const server = new McpServer({
   name: "fullsend-local",
@@ -14,9 +11,7 @@ function getTelegramToken() {
   const token = process.env.TELEGRAM_BOT_TOKEN;
 
   if (!token) {
-    throw new Error(
-      "TELEGRAM_BOT_TOKEN is required. Configure it in your MCP client environment.",
-    );
+    throw new Error("TELEGRAM_BOT_TOKEN is required. Configure it in your MCP client environment.");
   }
 
   return token;
@@ -47,4 +42,4 @@ server.registerTool(
 );
 
 const transport = new StdioServerTransport();
-await server.connect(transport)
+await server.connect(transport);

@@ -6,14 +6,11 @@
   "exports": {
     ".": "./src/index.ts"
   },
-  "devDependencies": {
-    "@types/node": "^26.6.10"
-  },
   "dependencies": {
     "@clerk/backend": "^3.33.0",
     "@clerk/mcp-tools": "^1.0.0",
+    "@madlabs/fullsend-core": "workspace:*",
     "@modelcontextprotocol/server": "^2.4.0",
-    "fullsend-core": "workspace:*",
     "hono": "^4.13.22"
   }
 }

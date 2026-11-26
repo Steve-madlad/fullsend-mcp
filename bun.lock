@@ -18,39 +18,30 @@
       "dependencies": {
         "@clerk/backend": "^3.33.0",
         "@clerk/mcp-tools": "^1.0.0",
+        "@madlabs/fullsend-core": "workspace:*",
         "@modelcontextprotocol/server": "^2.4.0",
-        "fullsend-core": "workspace:*",
         "hono": "^4.13.22",
-      },
-      "devDependencies": {
-        "@types/node": "^26.6.10",
       },
     },
     "packages/cli": {
-      "name": "fullsend",
+      "name": "@madlabs/fullsend",
       "dependencies": {
+        "@madlabs/fullsend-core": "workspace:*",
         "commander": "^15.1.0",
-        "fullsend-core": "workspace:*",
         "zod": "^4.6.7",
-      },
-      "devDependencies": {
-        "@types/node": "^26.6.6",
       },
     },
     "packages/core": {
-      "name": "fullsend-core",
+      "name": "@madlabs/fullsend-core",
       "dependencies": {
         "zod": "^4.6.7",
       },
     },
     "packages/local-mcp": {
-      "name": "fullsend-local-mcp",
+      "name": "@madlabs/fullsend-local-mcp",
       "dependencies": {
+        "@madlabs/fullsend-core": "workspace:*",
         "@modelcontextprotocol/server": "^2.4.0",
-        "fullsend-core": "workspace:*",
-      },
-      "devDependencies": {
-        "@types/node": "^26.6.10",
       },
     },
   },
@@ -62,6 +53,12 @@
     "@clerk/mcp-tools": ["@clerk/mcp-tools@1.0.0", "", { "peerDependencies": { "@clerk/backend": "^3.19.0", "@clerk/express": "^2.1.70", "@clerk/nextjs": "^7.9.5", "@modelcontextprotocol/sdk": "^1.32.0", "@modelcontextprotocol/server": "^2.3.0", "better-sqlite3": "^8.7.0", "express": "^5.0.0", "hono": "^4.0.0", "mcp-handler": "^2.0.0", "next": "^15.2.8 || ^15.3.8 || ^15.4.10 || ^15.5.9 || ^15.6.0-0 || ^16.0.10 || ^16.1.0-0", "pg": "^8.11.0", "redis": "^4.0.0", "zod": "^3.25 || ^4.0" }, "optionalPeers": ["@clerk/backend", "@clerk/express", "@clerk/nextjs", "@modelcontextprotocol/sdk", "@modelcontextprotocol/server", "better-sqlite3", "express", "hono", "mcp-handler", "next", "pg", "redis", "zod"] }, "sha512-X6LzFdk6TJodOR8J9USHtkKj2oJvi3E1EPUizuyLL53ZZ/5RGf0gvLJYEPQlPLRyM77bUENCA1LwwsN9w6+zrw=="],
 
     "@clerk/shared": ["@clerk/shared@4.49.0", "", { "dependencies": { "@tanstack/query-core": "^5.101.4", "dequal": "2.0.3", "glob-to-regexp": "0.4.1", "js-cookie": "3.0.8" }, "peerDependencies": { "react": "^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0", "react-dom": "^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0" }, "optionalPeers": ["react", "react-dom"] }, "sha512-OI7+jr+Y481nBJJdAIt5NXJSo+wJAk9SYPYDpmcIOzyq8JnCtIdcd86wod2J3IY7UG6UxnBMT+IDbchFwJGs1Q=="],
+
+    "@madlabs/fullsend": ["@madlabs/fullsend@workspace:packages/cli"],
+
+    "@madlabs/fullsend-core": ["@madlabs/fullsend-core@workspace:packages/core"],
+
+    "@madlabs/fullsend-local-mcp": ["@madlabs/fullsend-local-mcp@workspace:packages/local-mcp"],
 
     "@modelcontextprotocol/core": ["@modelcontextprotocol/core@2.4.0", "", { "dependencies": { "zod": "^4.2.0" } }, "sha512-z8QBKqdfXLPzkLQuG4xp8hrVEMm1PZ1IgxMN2sMbJiFiAKOWXnAzogXn2W4aqIBlP1ea6U5yiqVquvUNM1Cj6Q=="],
 
@@ -305,12 +302,6 @@
 
     "fresh": ["fresh@2.0.0", "", {}, "sha512-Rx/WycZ60HOaqLKAi6cHRKKI7zxWbJ31MhntmtwMoaTeF7XFH9hhBp8vITaMidfljRQ6eYWCKkaTK+ykVJHP2A=="],
 
-    "fullsend": ["fullsend@workspace:packages/cli"],
-
-    "fullsend-core": ["fullsend-core@workspace:packages/core"],
-
-    "fullsend-local-mcp": ["fullsend-local-mcp@workspace:packages/local-mcp"],
-
     "fullsend-remote-mcp": ["fullsend-remote-mcp@workspace:apps/remote-mcp"],
 
     "function-bind": ["function-bind@1.1.2", "", {}, "sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA=="],
@@ -452,12 +443,6 @@
     "bun-types/@types/node": ["@types/node@26.6.6", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog=="],
 
     "bun-types/undici-types": ["undici-types@8.13.1", "", {}, "sha512-wEtfquPVc1e9umZh73XVwnPauVuGQp20M/u/4ENuWMRkZ8NZx0ut6q3HLLdMUb9awNlxxHcsaGVhaerZu/2SSw=="],
-
-    "fullsend/@types/node": ["@types/node@26.6.10", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-WJuPHoGB8WNQuTksNF7SOQpnH02PXeDYz4iueWbBT6/hTWnShY5F3T/hoJA3fY9+uYReDZ7pyTKKx83jQa7aGg=="],
-
-    "fullsend-local-mcp/@types/node": ["@types/node@26.6.10", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-WJuPHoGB8WNQuTksNF7SOQpnH02PXeDYz4iueWbBT6/hTWnShY5F3T/hoJA3fY9+uYReDZ7pyTKKx83jQa7aGg=="],
-
-    "fullsend-remote-mcp/@types/node": ["@types/node@26.6.10", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-WJuPHoGB8WNQuTksNF7SOQpnH02PXeDYz4iueWbBT6/hTWnShY5F3T/hoJA3fY9+uYReDZ7pyTKKx83jQa7aGg=="],
 
     "bun-types/@types/node/undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
   }

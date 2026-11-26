@@ -16,16 +16,13 @@ export async function sendTelegramMessage(
     text: input.message,
   });
 
-  const response = await fetch(
-    `https://api.telegram.org/bot${parsedInput.botToken}/sendMessage`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: await Response.json(parsedRequestBody).text(),
+  const response = await fetch(`https://api.telegram.org/bot${parsedInput.botToken}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
     },
-  );
+    body: await Response.json(parsedRequestBody).text(),
+  });
 
   const data = telegramSendMessageResponseSchema.parse(await response.json());
 

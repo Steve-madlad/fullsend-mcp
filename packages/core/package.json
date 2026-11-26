@@ -1,11 +1,14 @@
 {
-  "name": "fullsend-core",
-  "private": "true",
+  "name": "@madlabs/fullsend-core",
   "version": "0.1",
+  "private": "true",
+  "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
-  "type": "module",
+  "scripts": {
+    "build": "tsdown"
+  },
   "dependencies": {
     "zod": "^4.6.7"
   }

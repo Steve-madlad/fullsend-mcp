@@ -1,5 +1,5 @@
+import { sendTelegramMessage } from "@madlabs/fullsend-core";
 import { Command } from "commander";
-import { sendTelegramMessage } from "fullsend-core";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
@@ -13,26 +13,19 @@ const cliConfigSchema = z.object({
 
 function writeTelegramBotToken(token: string) {
   mkdirSync(dirname(configPath), { recursive: true });
-  writeFileSync(
-    configPath,
-    `${JSON.stringify({ telegramBotToken: token }, null, 2)}\n`,
-    {
-      mode: 0o600,
-    },
-  );
+  writeFileSync(configPath, `${JSON.stringify({ telegramBotToken: token }, null, 2)}\n`, {
+    mode: 0o600,
+  });
 }
 
 function getTelegramBotToken() {
   if (!existsSync(configPath))
     throw new Error("Telegram bot token is required. Run `fullsend init`.");
 
-  const config = cliConfigSchema.parse(
-    JSON.parse(readFileSync(configPath, "utf8")),
-  );
+  const config = cliConfigSchema.parse(JSON.parse(readFileSync(configPath, "utf8")));
   const token = config.telegramBotToken;
 
-  if (!token)
-    throw new Error("Telegram bot token is required. Run `fullsend init`.");
+  if (!token) throw new Error("Telegram bot token is required. Run `fullsend init`.");
 
   return token;
 }
@@ -63,7 +56,7 @@ program
     console.log(JSON.stringify(response));
   });
 
-await program.parseAsync(process.argv).catch(err => {
+await program.parseAsync(process.argv).catch((err) => {
   console.error(err instanceof Error ? err.message : String(err));
   process.exitCode = 1;
-})
+});
