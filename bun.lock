@@ -24,6 +24,9 @@
         "@stv-madlabs/fullsend-core": "0.1.0",
         "hono": "^4.13.22",
       },
+      "devDependencies": {
+        "@types/node": "^26.6.11",
+      },
     },
     "packages/cli": {
       "name": "@stv-madlabs/fullsend",

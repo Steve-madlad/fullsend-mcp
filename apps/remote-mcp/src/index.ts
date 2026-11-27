@@ -1,9 +1,9 @@
 import { createClerkClient } from "@clerk/backend";
 import { generateProtectedResourceMetadata } from "@clerk/mcp-tools/hono";
+import { handle } from "@hono/vercel";
 import { McpServer, WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/server";
 import { sendTelegramMessage, telegramSendMessageInputSchema } from "@stv-madlabs/fullsend-core";
 import { Context, Hono } from "hono";
-import { handle } from "@hono/vercel";
 
 const clerkPublishableKey = process.env.CLERK_PUBLISHABLE_KEY;
 const clerkSecretKey = process.env.CLERK_SECRET_KEY;
@@ -50,8 +50,14 @@ function createServer(botToken: string) {
   return server;
 }
 
+function getBaseUrl(c: Context) {
+  const proto = c.req.header("x-forwarded-proto") || "https";
+  const host = c.req.header("x-forwarded-host") || c.req.header("host") || new URL(c.req.url).host;
+  return `${proto}://${host}`;
+}
+
 function protectedResourceMetadataUrl(c: Context, botToken: string) {
-  return new URL(`/.well-known/oauth-protected-resource/${botToken}/mcp`, c.req.url).toString();
+  return new URL(`/.well-known/oauth-protected-resource/${botToken}/mcp`, getBaseUrl(c)).toString();
 }
 
 function unauthorizedMcpResponse(c: Context, botToken: string) {
@@ -68,7 +74,7 @@ app.get("/.well-known/oauth-protected-resource/:botToken/mcp", (c) => {
   return c.json(
     generateProtectedResourceMetadata({
       publishableKey: clerkPublishableKey,
-      resourceUrl: new URL(`/${c.req.param("botToken")}/mcp`, c.req.url).toString(),
+      resourceUrl: new URL(`/${c.req.param("botToken")}/mcp`, getBaseUrl(c)).toString(),
     }),
   );
 });
@@ -112,17 +118,5 @@ app.notFound((c) => {
   return c.json({ error: "Not found" }, 404);
 });
 
-const port = Number(process.env.PORT ?? 3000);
-
-app.use("*", async (c, next) => {
-  const proto = c.req.header("x-forwarded-proto");
-  const host = c.req.header("x-forwarded-host");
-  if (proto || host) {
-    const url = new URL(c.req.url);
-    if (proto) url.protocol = proto;
-    if (host) url.host = host;
-  }
-  await next();
-});
-
+export { app };
 export default handle(app);
