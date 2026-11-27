@@ -3,6 +3,7 @@ import { generateProtectedResourceMetadata } from "@clerk/mcp-tools/hono";
 import { McpServer, WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/server";
 import { sendTelegramMessage, telegramSendMessageInputSchema } from "@stv-madlabs/fullsend-core";
 import { Context, Hono } from "hono";
+import { handle } from "@hono/vercel";
 
 const clerkPublishableKey = process.env.CLERK_PUBLISHABLE_KEY;
 const clerkSecretKey = process.env.CLERK_SECRET_KEY;
@@ -113,13 +114,15 @@ app.notFound((c) => {
 
 const port = Number(process.env.PORT ?? 3000);
 
-export default {
-  port,
-  fetch: (req: Request) => {
-    const url = new URL(req.url);
-    url.protocol = req.headers.get("x-forwarded-proto") ?? url.protocol;
-    url.host = req.headers.get("x-forwarded-host") ?? url.host;
+app.use("*", async (c, next) => {
+  const proto = c.req.header("x-forwarded-proto");
+  const host = c.req.header("x-forwarded-host");
+  if (proto || host) {
+    const url = new URL(c.req.url);
+    if (proto) url.protocol = proto;
+    if (host) url.host = host;
+  }
+  await next();
+});
 
-    return app.fetch(new Request(url, req));
-  },
-};
+export default handle(app);

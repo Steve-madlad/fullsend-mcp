@@ -6,11 +6,15 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "scripts": {
+    "start": "bun src/index.ts"
+  },
   "dependencies": {
     "@clerk/backend": "^3.33.0",
     "@clerk/mcp-tools": "^1.0.0",
+    "@hono/vercel": "^1.0.1",
     "@modelcontextprotocol/server": "^2.4.0",
-    "@stv-madlabs/fullsend-core": "workspace:*",
+    "@stv-madlabs/fullsend-core": "0.1.0",
     "hono": "^4.13.22"
   }
 }
