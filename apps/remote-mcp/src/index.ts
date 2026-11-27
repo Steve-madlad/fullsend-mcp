@@ -1,7 +1,7 @@
 import { createClerkClient } from "@clerk/backend";
 import { generateProtectedResourceMetadata } from "@clerk/mcp-tools/hono";
-import { sendTelegramMessage, telegramSendMessageInputSchema } from "@madlabs/fullsend-core";
 import { McpServer, WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/server";
+import { sendTelegramMessage, telegramSendMessageInputSchema } from "@stv-madlabs/fullsend-core";
 import { Context, Hono } from "hono";
 
 const clerkPublishableKey = process.env.CLERK_PUBLISHABLE_KEY;
@@ -21,7 +21,7 @@ const clerkClient = createClerkClient({
 function createServer(botToken: string) {
   const server = new McpServer({
     name: "fullsend-remote",
-    version: "0.1",
+    version: "0.1.0",
   });
 
   server.registerTool(

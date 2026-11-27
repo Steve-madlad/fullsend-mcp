@@ -12,7 +12,7 @@
     // Bundler mode
     "moduleResolution": "bundler",
     "paths": {
-      "@madlabs/fullsend-core": ["./packages/core/src/index.ts"]
+      "@stv-madlabs/fullsend-core": ["./packages/core/src/index.ts"]
     },
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,

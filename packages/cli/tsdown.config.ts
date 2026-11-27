@@ -11,6 +11,6 @@ export default defineConfig({
   outDir: "dist",
   outExtensions: () => ({ js: ".js", dts: ".d.ts" }),
   deps: {
-    neverBundle: ["@madlabs/fullsend-core", "commander", "zod"],
+    neverBundle: ["@stv-madlabs/fullsend-core", "commander", "zod"],
   },
 });

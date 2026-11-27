@@ -1,14 +1,31 @@
 {
-  "name": "@madlabs/fullsend",
-  "version": "0.1",
-  "private": "true",
-  "type": "module",
-  "module": "index.ts",
+  "name": "@stv-madlabs/fullsend",
+  "version": "0.1.0",
+  "bin": {
+    "fullsend": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "tsdown"
+    "build": "tsdown",
+    "pack:dry": "bun run build && bun pm pack --dry-run",
+    "prePublishOnly": "bun run build"
   },
   "dependencies": {
-    "@madlabs/fullsend-core": "workspace:*",
+    "@stv-madlabs/fullsend-core": "workspace:*",
     "commander": "^15.1.0",
     "zod": "^4.6.7"
   }

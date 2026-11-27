@@ -1,6 +1,6 @@
 {
   "name": "fullsend-remote-mcp",
-  "version": "0.1",
+  "version": "0.1.0",
   "private": "true",
   "type": "module",
   "exports": {
@@ -9,8 +9,8 @@
   "dependencies": {
     "@clerk/backend": "^3.33.0",
     "@clerk/mcp-tools": "^1.0.0",
-    "@madlabs/fullsend-core": "workspace:*",
     "@modelcontextprotocol/server": "^2.4.0",
+    "@stv-madlabs/fullsend-core": "workspace:*",
     "hono": "^4.13.22"
   }
 }

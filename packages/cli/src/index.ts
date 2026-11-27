@@ -1,4 +1,6 @@
-import { sendTelegramMessage } from "@madlabs/fullsend-core";
+#!/usr/bin/env node
+
+import { sendTelegramMessage } from "@stv-madlabs/fullsend-core";
 import { Command } from "commander";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";

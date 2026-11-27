@@ -16,9 +16,12 @@
     "lint": "oxlint . --deny-warnings",
     "lint:fix": "oxlint . --fix",
     "typecheck": "tsc --noEmit",
-    "build:core": "bun --filter @madlabs/fullsend-core build",
-    "build:cli": "bun --filter @madlabs/fullsend-core build",
-    "build:local-mcp": "bun --filter @madlabs/fullsend-local-mcp build"
+    "build:core": "bun --filter @stv-madlabs/fullsend-core build",
+    "build:cli": "bun --filter @stv-madlabs/fullsend build",
+    "build:mcp": "bun --filter @stv-madlabs/fullsend-mcp build",
+    "release:pack:core": "bun --filter @stv-madlabs/fullsend-core pack:dry",
+    "release:pack:cli": "bun --filter @stv-madlabs/fullsend pack:dry",
+    "release:pack:mcp": "bun --filter @stv-madlabs/fullsend-mcp pack:dry"
   },
   "devDependencies": {
     "@types/bun": "latest",

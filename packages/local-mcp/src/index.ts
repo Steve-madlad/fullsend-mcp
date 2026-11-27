@@ -1,10 +1,12 @@
-import { sendTelegramMessage, telegramSendMessageInputSchema } from "@madlabs/fullsend-core";
+#!/usr/bin/env node
+
 import { McpServer } from "@modelcontextprotocol/server";
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
+import { sendTelegramMessage, telegramSendMessageInputSchema } from "@stv-madlabs/fullsend-core";
 
 const server = new McpServer({
   name: "fullsend-local",
-  version: "0.1",
+  version: "0.1.2",
 });
 
 function getTelegramToken() {
