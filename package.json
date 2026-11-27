@@ -2,7 +2,6 @@
   "name": "fullsend",
   "private": "true",
   "workspaces": [
-    "apps/*",
     "packages/*"
   ],
   "type": "module",
