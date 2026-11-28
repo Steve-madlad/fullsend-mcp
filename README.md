@@ -1,5 +1,7 @@
 # Fullsend
 
+<p><img src="fullsend%20header.jpg" alt="Fullsend" width="100%" style="border-radius: 16px;" /></p>
+
 Fullsend is an end-to-end messaging and communication platform built as a high-performance TypeScript monorepo. It powers instant message dispatch (starting with Telegram) across multiple interfaces: a developer-friendly command-line tool, a local Model Context Protocol (MCP) server for AI coding assistants, and an OAuth-secured remote MCP server powered by Hono and Clerk.
 
 <p>
@@ -17,7 +19,7 @@ Fullsend is an end-to-end messaging and communication platform built as a high-p
 
 ## Architecture & Monorepo Structure
 
-The repository is managed using **Bun Workspaces** and structured into modular packages and applications:
+The CLI, core, and local MCP packages are managed with **Bun Workspaces**. The remote MCP app is a separate Vercel-compatible deployment with its own package manifest and lockfile:
 
 ```text
 mcp/
@@ -36,7 +38,7 @@ mcp/
 | `packages/core`      | `@stv-madlabs/fullsend-core` | Shared validation schemas, type definitions, and API clients.           |
 | `packages/cli`       | `@stv-madlabs/fullsend`      | CLI binary (`fullsend`) for sending messages and saving credentials.    |
 | `packages/local-mcp` | `@stv-madlabs/fullsend-mcp`  | Local stdio Model Context Protocol (MCP) server for desktop AI tools.   |
-| `apps/remote-mcp`    | `fullsend-remote-mcp`        | Remote MCP service exposing endpoints secured with Clerk Bearer tokens. |
+| `apps/remote-mcp`    | `fullsend-remote-mcp`        | Vercel-compatible remote MCP handler secured with Clerk Bearer tokens.  |
 
 ---
 
@@ -74,10 +76,9 @@ Create a `.env` file in the repository root:
 # Required for Telegram operations
 TELEGRAM_BOT_TOKEN="your_telegram_bot_token"
 
-# Required for apps/remote-mcp
+# Required by the remote MCP deployment
 CLERK_PUBLISHABLE_KEY="pk_test_..."
 CLERK_SECRET_KEY="sk_test_..."
-PORT=3000
 ```
 
 ---
@@ -169,13 +170,7 @@ Add the server to your client's MCP configuration file (e.g. `mcp.json` or `clau
 
 ### 3. Remote MCP Server (`apps/remote-mcp`)
 
-The remote server runs an HTTP-based MCP server using Hono and Web Standards streamable transports.
-
-#### Start the Server
-
-```bash
-bun run dev:mcp-remote
-```
+The remote server exports a Vercel-compatible handler built with Hono and the Web Standards Streamable HTTP transport. Deploy the `apps/remote-mcp` application with a host that supports the `@hono/vercel` adapter, and configure `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` in that deployment. The handler uses forwarded protocol and host headers when constructing OAuth metadata URLs, so those headers should be preserved by the hosting proxy.
 
 #### Endpoints
 
@@ -186,14 +181,13 @@ bun run dev:mcp-remote
 
 ## Development Scripts
 
-The root `package.json` contains unified commands for all workspaces:
+The root `package.json` contains unified commands for the workspace packages:
 
 ### Development & Execution
 
 ```bash
 bun run dev:cli         # Run CLI development entrypoint
 bun run dev:mcp-local   # Run local MCP server development entrypoint
-bun run dev:mcp-remote  # Run remote MCP server with Hono
 ```
 
 ### Code Quality & Testing
