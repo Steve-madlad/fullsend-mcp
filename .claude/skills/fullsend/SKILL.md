@@ -1,22 +1,24 @@
 ---
 name: fullsend
-description: Send Telegram messages through the Fullsend MCP tool or, when MCP is unavailable, the Fullsend CLI. Use when a user asks to send a Telegram message, use Fullsend, interact with the Fullsend toolset, verify Fullsend manually, or choose between Fullsend MCP and CLI workloads.
+description: Send Telegram messages and work with Fullsend through its MCP tool or CLI. Use when a user asks to send a Telegram message, use or inspect Fullsend, verify it manually, or choose between MCP and CLI.
 ---
 
 # Fullsend
 
-Use Fullsend to send Telegram messages on the user's behalf.
+Use Fullsend to send Telegram messages at the user's request, or to inspect and verify the available Fullsend interfaces when asked.
 
-## Choose the sending interface
+## Choose an interface
 
-1. Prefer the connected Fullsend MCP tool for agent workflows. Inspect its available tools and input schema, then call the Telegram sending tool with the required chat ID and message text.
-2. Use the `fullsend` CLI only when the MCP tool is unavailable or cannot complete the request and a CLI is available and configured. Send with `fullsend telegram <chatId> <message>`; use only credentials already configured for Fullsend. Never ask the user to paste a bot token into chat or expose credentials in output.
-3. If neither interface is available or configured, explain what is missing and ask for the minimum needed to proceed. Do not claim a message was sent.
+1. **Fullsend MCP is connected and available:** Use MCP. Discover the Fullsend tool and inspect its schema if needed. The Telegram tool is named `telegram` and takes two required string fields: `chatId` (the Telegram chat or user ID) and `message` (the exact text to send). Call it with those fields. The MCP connection supplies its own bot credentials; do not pass a bot token as a tool argument.
+2. **Fullsend MCP is not connected, unavailable, or cannot complete the task:** The `fullsend` CLI is an option if a shell is available and the CLI is installed and configured. Run `fullsend telegram "<CHAT_ID>" "<MESSAGE>"`, replacing both placeholders with the recipient ID and exact message. Quote the arguments so spaces and punctuation stay intact. Use the CLI's existing credentials; do not expose credentials in command output or ask the user to paste a bot token into chat.
+3. **CLI is installed but not configured:** Tell the user to configure it in their own environment with `fullsend init --telegram-bot-token "<BOT_TOKEN>"`. Do not ask them to send the token in chat or run setup with a token supplied through conversation. After setup, retry the send only when the original request still authorizes it.
+4. **Neither interface is usable:** Explain whether MCP is disconnected or the CLI is missing/unconfigured, then ask for the minimum needed to proceed. Do not claim the message was sent.
 
-## Sending and verification
+## Sending rules
 
-- Send only when the user explicitly asks to send, or has clearly authorized the specific message and recipient. Confirm the exact text and recipient first if either is ambiguous or missing.
-- Treat sending as an external action. Do not alter, expand, or add content to the user's message without authorization.
-- Check the tool or CLI result. Report success only when it returns a successful result; include the destination and message identifier when available. If it fails or the result is unclear, state that plainly.
-- For a manual verification request, inspect the available Fullsend tool or CLI result and configuration status without revealing secrets. Do not send a test message unless the user asks for one.
-- Use MCP for tool-native agent work. Use CLI as a direct command-line fallback; do not switch interfaces when the current one can complete the requested work.
+- Send only when the user explicitly asks to send or clearly authorizes the specific recipient and text. If the recipient or message is missing or ambiguous, ask a focused question before sending.
+- Preserve the user's wording. Do not add, rewrite, or infer message content without authorization.
+- Use MCP by default when it is connected and available. Choose CLI as the fallback when MCP is not connected or cannot complete the request; do not require MCP when CLI is a usable option.
+- For requests to use or inspect the Fullsend toolset, discover the available Fullsend MCP tools and their schemas. Do not send a message unless requested.
+- For manual verification, check MCP connectivity/tool availability or CLI installation/configuration, as applicable. Do not send a test message unless asked.
+- Check the result from the interface used. Report success only when its response confirms success; include the destination and message ID when available. If it errors or the result is unclear, say so plainly.
