@@ -33,12 +33,12 @@ mcp/
 └── tsconfig.json            # Shared TypeScript compiler settings
 ```
 
-| Package / App        | NPM Name                     | Description                                                             |
-| :------------------- | :--------------------------- | :---------------------------------------------------------------------- |
-| `packages/core`      | `@stv-madlabs/fullsend-core` | Shared validation schemas, type definitions, and API clients.           |
-| `packages/cli`       | `@stv-madlabs/fullsend`      | CLI binary (`fullsend`) for sending messages and saving credentials.    |
-| `packages/local-mcp` | `@stv-madlabs/fullsend-mcp`  | Local stdio Model Context Protocol (MCP) server for desktop AI tools.   |
-| `apps/remote-mcp`    | `fullsend-remote-mcp`        | Vercel-compatible remote MCP handler secured with Clerk Bearer tokens.  |
+| Package / App        | Published npm package                                                   | Description                                                             |
+| :------------------- | :---------------------------------------------------------------------- | :---------------------------------------------------------------------- |
+| `packages/core`      | [`@stv-madlabs/fullsend-core`](https://www.npmjs.com/package/@stv-madlabs/fullsend-core) | Shared validation schemas, type definitions, and API clients.           |
+| `packages/cli`       | [`@stv-madlabs/fullsend`](https://www.npmjs.com/package/@stv-madlabs/fullsend) | CLI binary (`fullsend`) for sending messages and saving credentials.    |
+| `packages/local-mcp` | [`@stv-madlabs/fullsend-mcp`](https://www.npmjs.com/package/@stv-madlabs/fullsend-mcp) | Local stdio Model Context Protocol (MCP) server for desktop AI tools.   |
+| `apps/remote-mcp`    | `fullsend-remote-mcp`                                                     | Vercel-compatible remote MCP handler secured with Clerk Bearer tokens.  |
 
 ---
 
